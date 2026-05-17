@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 210 40% 98%;
+  --foreground: 222 47% 11%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 47% 11%;
+  --primary: 199 89% 24%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 197 28% 93%;
+  --secondary-foreground: 199 89% 18%;
+  --muted: 210 24% 95%;
+  --muted-foreground: 215 16% 43%;
+  --accent: 34 80% 92%;
+  --accent-foreground: 31 92% 22%;
+  --border: 214 20% 87%;
+  --input: 214 20% 87%;
+  --ring: 199 89% 34%;
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+body {
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-feature-settings: "rlig" 1, "calt" 1;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+}

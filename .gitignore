@@ -1,0 +1,9 @@
+node_modules
+.next
+.npm-cache
+.env*
+!.env.example
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.next-dev.*.log
