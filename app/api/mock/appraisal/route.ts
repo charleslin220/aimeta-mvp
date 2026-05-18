@@ -88,6 +88,15 @@ export async function POST(request: NextRequest) {
     reviewerNotes: result.reviewer_notes ?? undefined
   }));
 
+  await supabase.from("credit_events").insert({
+    user_id: user.id,
+    project_id: projectId,
+    document_id: documentId,
+    workflow_stage: "critical_appraisal",
+    credits_used: 5,
+    notes: "CASP cross-sectional appraisal mock run"
+  });
+
   return NextResponse.json({
     runId: run.id,
     tool: caspCrossSectionalTool,

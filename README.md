@@ -28,10 +28,13 @@ Run these SQL files in the Supabase SQL Editor:
 
 `phase2_mock_workflow.sql` adds persistence for:
 
+- study duplicate review records
 - study type detection
 - appraisal runs and results
 - extraction templates and fields
 - extraction runs and results
+- monthly review credit events
+- human verification audit trail
 - export audit rows
 
 ## Demo Flow
@@ -39,8 +42,9 @@ Run these SQL files in the Supabase SQL Editor:
 1. Create a project.
 2. Upload `Article1_Rakei 2022.PDF`.
 3. Run Study Type Detection.
-4. Run CASP cross-sectional appraisal.
-5. Accept, edit, or reject appraisal decisions.
+4. Review duplicate detection warnings if a possible duplicate or related publication is detected.
+5. Run CASP cross-sectional appraisal.
+6. Accept, edit, reject, or flag AI outputs in the Review Queue.
 6. Open Data Extraction.
 7. Choose a default extraction template or Custom Template.
 8. Save custom templates to Supabase.

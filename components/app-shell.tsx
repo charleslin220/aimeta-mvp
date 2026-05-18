@@ -2,6 +2,9 @@ import Link from "next/link";
 import { Sidebar } from "@/components/sidebar";
 import { SignOutButton } from "@/components/sign-out-button";
 
+const monthlyCreditLimit = 50;
+const mockCreditsUsed = 12;
+
 export function AppShell({
   children,
   userEmail,
@@ -28,6 +31,9 @@ export function AppShell({
             </div>
             <div className="flex items-center gap-3">
               {userEmail ? <span className="hidden text-sm text-muted-foreground sm:inline">{userEmail}</span> : null}
+              <span className="hidden rounded-md bg-amber-50 px-3 py-2 text-sm font-medium text-amber-900 ring-1 ring-amber-200 md:inline">
+                This month: {mockCreditsUsed} / {monthlyCreditLimit} AI review credits used
+              </span>
               <Link
                 href="/settings"
                 className="rounded-md border border-border bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-muted"

@@ -45,6 +45,15 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ result, warning: error?.message ?? "Could not save study type detection." });
   }
 
+  await supabase.from("credit_events").insert({
+    user_id: user.id,
+    project_id: body.projectId,
+    document_id: body.documentId,
+    workflow_stage: "study_type_detection",
+    credits_used: 1,
+    notes: "Study type detection mock run"
+  });
+
   return NextResponse.json({
     result: {
       id: data.id,

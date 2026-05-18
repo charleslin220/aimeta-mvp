@@ -20,6 +20,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { recommendedToolOptions, studyDesignOptions } from "@/lib/study-type-options";
+import { builtInAppraisalTemplates } from "@/lib/appraisal-tool-templates";
 
 const decisionOptions: AIDecision[] = ["Yes", "No", "Can't tell"];
 
@@ -86,7 +87,15 @@ export function AppraisalWorkspace({
           acc[item.verificationStatus] += 1;
           return acc;
         },
-        { pending: 0, accepted: 0, edited: 0, rejected: 0 } as Record<VerificationStatus, number>
+        {
+          pending: 0,
+          needs_verification: 0,
+          accepted: 0,
+          edited: 0,
+          rejected: 0,
+          flagged_for_review: 0,
+          requires_attention: 0
+        } as Record<VerificationStatus, number>
       ),
     [items]
   );
@@ -118,6 +127,13 @@ export function AppraisalWorkspace({
     updateItem(id, (item) => ({
       ...item,
       verificationStatus: "rejected"
+    }));
+  }
+
+  function flagItem(id: string) {
+    updateItem(id, (item) => ({
+      ...item,
+      verificationStatus: "flagged_for_review"
     }));
   }
 
@@ -212,6 +228,23 @@ export function AppraisalWorkspace({
                 ))}
               </Select>
             </div>
+            <div className="rounded-lg border border-border bg-slate-50 p-3">
+              <p className="text-sm font-semibold text-slate-950">Built-in appraisal templates</p>
+              <div className="mt-3 space-y-2">
+                {builtInAppraisalTemplates.map((template) => (
+                  <div key={template.id} className="rounded-md bg-white p-2 text-xs ring-1 ring-border">
+                    <p className="font-semibold text-slate-900">{template.name}</p>
+                    <p className="mt-1 text-muted-foreground">
+                      {template.questions} questions · {template.source}
+                    </p>
+                    <p className="mt-1 text-muted-foreground">{template.note}</p>
+                  </div>
+                ))}
+              </div>
+              <p className="mt-3 text-xs text-muted-foreground">
+                Advanced users can customize decision rules without replacing the built-in checklist.
+              </p>
+            </div>
             <Button
               type="button"
               className="w-full"
@@ -253,6 +286,9 @@ export function AppraisalWorkspace({
             <p className="text-xs leading-5 text-muted-foreground">
               AI will generate structured suggestions. Final decisions must be verified by a human reviewer.
             </p>
+            <p className="text-xs leading-5 text-muted-foreground">
+              This action uses additional review credits. Cached OCR and embeddings are reused when available.
+            </p>
             <p className="rounded-md bg-secondary px-3 py-2 text-xs text-primary">{runMessage}</p>
           </CardContent>
         </Card>
@@ -261,6 +297,7 @@ export function AppraisalWorkspace({
           items={items}
           onAccept={acceptItem}
           onReject={rejectItem}
+          onFlag={flagItem}
           onDecisionChange={editDecision}
           onNotesChange={editNotes}
         />
@@ -275,12 +312,14 @@ function AppraisalTable({
   items,
   onAccept,
   onReject,
+  onFlag,
   onDecisionChange,
   onNotesChange
 }: {
   items: AppraisalItem[];
   onAccept: (id: string) => void;
   onReject: (id: string) => void;
+  onFlag: (id: string) => void;
   onDecisionChange: (id: string, value: string) => void;
   onNotesChange: (id: string, value: string) => void;
 }) {
@@ -364,6 +403,9 @@ function AppraisalTable({
                     </Button>
                     <Button type="button" size="sm" variant="outline" onClick={() => onReject(item.id)}>
                       Reject
+                    </Button>
+                    <Button type="button" size="sm" variant="ghost" onClick={() => onFlag(item.id)}>
+                      Flag
                     </Button>
                   </div>
                 </td>

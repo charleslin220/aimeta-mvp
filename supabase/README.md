@@ -22,10 +22,13 @@ Required environment variables:
 ```bash
 NEXT_PUBLIC_SUPABASE_URL=your-project-url
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+NEXT_PUBLIC_SITE_URL=http://127.0.0.1:3000
 ```
 
 Email Auth:
 
 - Enable Email provider in Supabase Auth.
 - For local development, add `http://localhost:3000/auth/callback` and `http://127.0.0.1:3000/auth/callback` to Auth redirect URLs.
+- In Supabase Auth URL Configuration, set Site URL to the same origin used by `NEXT_PUBLIC_SITE_URL`.
+- If confirmation email links do not open, check that the email redirect URL host exactly matches the browser host. `localhost` and `127.0.0.1` are treated as different origins.
 - If email confirmation is enabled, users must confirm their email before logging in.

@@ -125,7 +125,8 @@ export function buildArticle1AppraisalItems(projectId: string, documentId: strin
     supportingQuote: evidence[index].quote,
     pageOrSection: evidence[index].page,
     confidence: index === 2 || index === 9 ? 0.86 : 0.72,
-    verificationStatus: "pending"
+    verificationStatus:
+      index === 3 || index === 5 || index === 7 ? "requires_attention" : "needs_verification"
   }));
 }
 
@@ -311,7 +312,7 @@ export function buildArticle1StudyTypeDetection(projectId: string, documentId: s
     alternativePossibility: "Cohort",
     userConfirmedStudyType: "Cross-sectional",
     userSelectedTool: "CASP Cross-sectional",
-    verificationStatus: "pending",
+    verificationStatus: "needs_verification",
     reviewerNotes: "Use CASP cross-sectional checklist with the custom decision rules in the uploaded checklist."
   };
 }

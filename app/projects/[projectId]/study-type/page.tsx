@@ -31,7 +31,14 @@ type StudyTypeRow = {
   alternative_possibility: string | null;
   user_confirmed_study_type: string | null;
   user_selected_tool: string | null;
-  verification_status: "pending" | "accepted" | "edited" | "rejected";
+  verification_status:
+    | "pending"
+    | "needs_verification"
+    | "accepted"
+    | "edited"
+    | "rejected"
+    | "flagged_for_review"
+    | "requires_attention";
   reviewer_notes: string | null;
 };
 

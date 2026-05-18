@@ -123,7 +123,7 @@ export async function POST(request: NextRequest) {
       page_or_section:
         column === "N" ? "Participants, p. 6" : column === "Pears_r" ? "Results table, p. 10" : null,
       confidence: column === "Pears_r" || column === "N" ? 0.86 : 0.72,
-      verification_status: "pending" as const
+      verification_status: "needs_verification" as const
     }))
   );
 
@@ -137,6 +137,15 @@ export async function POST(request: NextRequest) {
       warning: `${resultsError.message}. Returned Article 1 mock extraction results for the demo.`
     });
   }
+
+  await supabase.from("credit_events").insert({
+    user_id: user.id,
+    project_id: projectId,
+    document_id: documentId,
+    workflow_stage: "data_extraction",
+    credits_used: 10,
+    notes: "Custom data extraction mock run"
+  });
 
   return NextResponse.json({
     templateId: template.id,

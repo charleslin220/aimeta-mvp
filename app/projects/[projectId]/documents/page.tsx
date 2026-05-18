@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { AppShell } from "@/components/app-shell";
 import { DocumentUploadBox } from "@/components/document-upload-box";
+import { DuplicateDetectionPanel } from "@/components/duplicate-detection-panel";
 import { DocumentsTable } from "@/components/documents-table";
 import { PageHeader } from "@/components/page-header";
 import { ProjectAccessError } from "@/components/project-access-error";
@@ -62,6 +63,7 @@ export default async function DocumentsPage({
           action={{ label: "Detect Study Type", href: `/projects/${projectId}/study-type` }}
         />
         <DocumentUploadBox projectId={projectId} userId={user.id} />
+        <DuplicateDetectionPanel documents={documents} />
         <DocumentsTable documents={documents} />
       </div>
     </AppShell>

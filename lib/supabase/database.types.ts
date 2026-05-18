@@ -95,7 +95,7 @@ export type Database = {
           alternative_possibility: string | null;
           user_confirmed_study_type: string | null;
           user_selected_tool: string | null;
-          verification_status: "pending" | "accepted" | "edited" | "rejected";
+          verification_status: "pending" | "needs_verification" | "accepted" | "edited" | "rejected" | "flagged_for_review" | "requires_attention";
           reviewer_notes: string | null;
           created_at: string;
           updated_at: string;
@@ -113,7 +113,7 @@ export type Database = {
           alternative_possibility?: string | null;
           user_confirmed_study_type?: string | null;
           user_selected_tool?: string | null;
-          verification_status?: "pending" | "accepted" | "edited" | "rejected";
+          verification_status?: "pending" | "needs_verification" | "accepted" | "edited" | "rejected" | "flagged_for_review" | "requires_attention";
           reviewer_notes?: string | null;
           created_at?: string;
           updated_at?: string;
@@ -121,7 +121,7 @@ export type Database = {
         Update: {
           user_confirmed_study_type?: string | null;
           user_selected_tool?: string | null;
-          verification_status?: "pending" | "accepted" | "edited" | "rejected";
+          verification_status?: "pending" | "needs_verification" | "accepted" | "edited" | "rejected" | "flagged_for_review" | "requires_attention";
           reviewer_notes?: string | null;
           updated_at?: string;
         };
@@ -170,7 +170,7 @@ export type Database = {
           supporting_quote: string | null;
           page_or_section: string | null;
           human_final_decision: "Yes" | "No" | "Can't tell" | null;
-          verification_status: "pending" | "accepted" | "edited" | "rejected";
+          verification_status: "pending" | "needs_verification" | "accepted" | "edited" | "rejected" | "flagged_for_review" | "requires_attention";
           reviewer_notes: string | null;
           created_at: string;
         };
@@ -188,13 +188,13 @@ export type Database = {
           supporting_quote?: string | null;
           page_or_section?: string | null;
           human_final_decision?: "Yes" | "No" | "Can't tell" | null;
-          verification_status?: "pending" | "accepted" | "edited" | "rejected";
+          verification_status?: "pending" | "needs_verification" | "accepted" | "edited" | "rejected" | "flagged_for_review" | "requires_attention";
           reviewer_notes?: string | null;
           created_at?: string;
         };
         Update: {
           human_final_decision?: "Yes" | "No" | "Can't tell" | null;
-          verification_status?: "pending" | "accepted" | "edited" | "rejected";
+          verification_status?: "pending" | "needs_verification" | "accepted" | "edited" | "rejected" | "flagged_for_review" | "requires_attention";
           reviewer_notes?: string | null;
         };
         Relationships: [];
@@ -295,7 +295,7 @@ export type Database = {
           supporting_evidence: string | null;
           page_or_section: string | null;
           confidence: number | null;
-          verification_status: "pending" | "accepted" | "edited" | "rejected";
+          verification_status: "pending" | "needs_verification" | "accepted" | "edited" | "rejected" | "flagged_for_review" | "requires_attention";
           reviewer_notes: string | null;
           created_at: string;
         };
@@ -311,13 +311,13 @@ export type Database = {
           supporting_evidence?: string | null;
           page_or_section?: string | null;
           confidence?: number | null;
-          verification_status?: "pending" | "accepted" | "edited" | "rejected";
+          verification_status?: "pending" | "needs_verification" | "accepted" | "edited" | "rejected" | "flagged_for_review" | "requires_attention";
           reviewer_notes?: string | null;
           created_at?: string;
         };
         Update: {
           extracted_value?: string | null;
-          verification_status?: "pending" | "accepted" | "edited" | "rejected";
+          verification_status?: "pending" | "needs_verification" | "accepted" | "edited" | "rejected" | "flagged_for_review" | "requires_attention";
           reviewer_notes?: string | null;
         };
         Relationships: [];
@@ -340,6 +340,91 @@ export type Database = {
           created_at?: string;
         };
         Update: Record<string, never>;
+        Relationships: [];
+      };
+      verification_audit_trail: {
+        Row: {
+          id: string;
+          user_id: string;
+          project_id: string | null;
+          entity_type: string;
+          entity_id: string;
+          action: string;
+          ai_original_output: string | null;
+          human_output: string | null;
+          reviewer_email: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          project_id?: string | null;
+          entity_type: string;
+          entity_id: string;
+          action: string;
+          ai_original_output?: string | null;
+          human_output?: string | null;
+          reviewer_email?: string | null;
+          created_at?: string;
+        };
+        Update: Record<string, never>;
+        Relationships: [];
+      };
+      credit_events: {
+        Row: {
+          id: string;
+          user_id: string;
+          project_id: string | null;
+          document_id: string | null;
+          workflow_stage: string;
+          credits_used: number;
+          notes: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          project_id?: string | null;
+          document_id?: string | null;
+          workflow_stage: string;
+          credits_used: number;
+          notes?: string | null;
+          created_at?: string;
+        };
+        Update: Record<string, never>;
+        Relationships: [];
+      };
+      duplicate_reviews: {
+        Row: {
+          id: string;
+          user_id: string;
+          project_id: string;
+          document_a_id: string | null;
+          document_b_id: string | null;
+          match_type: string;
+          match_reason: string;
+          similarity_score: number | null;
+          user_decision: string;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          project_id: string;
+          document_a_id?: string | null;
+          document_b_id?: string | null;
+          match_type: string;
+          match_reason: string;
+          similarity_score?: number | null;
+          user_decision?: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          user_decision?: string;
+          updated_at?: string;
+        };
         Relationships: [];
       };
     };

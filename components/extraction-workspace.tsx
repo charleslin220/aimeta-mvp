@@ -100,7 +100,15 @@ export function ExtractionWorkspace({
           acc[item.verificationStatus] += 1;
           return acc;
         },
-        { pending: 0, accepted: 0, edited: 0, rejected: 0 } as Record<VerificationStatus, number>
+        {
+          pending: 0,
+          needs_verification: 0,
+          accepted: 0,
+          edited: 0,
+          rejected: 0,
+          flagged_for_review: 0,
+          requires_attention: 0
+        } as Record<VerificationStatus, number>
       ),
     [items]
   );
@@ -182,6 +190,9 @@ export function ExtractionWorkspace({
           </Button>
         </CardContent>
       </Card>
+      <p className="rounded-md bg-slate-50 px-4 py-3 text-sm text-muted-foreground">
+        This action uses additional review credits. Cached PDF parsing, OCR, and embeddings are reused when available.
+      </p>
       {runMessage ? <p className="rounded-md bg-secondary px-4 py-3 text-sm text-primary">{runMessage}</p> : null}
 
       {template === "Custom Template" ? (
@@ -309,6 +320,19 @@ function DefaultExtractionTable({
                       >
                         <X className="h-4 w-4" aria-hidden="true" />
                         Reject
+                      </Button>
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="ghost"
+                        onClick={() =>
+                          updateItem(item.id, (current) => ({
+                            ...current,
+                            verificationStatus: "flagged_for_review"
+                          }))
+                        }
+                      >
+                        Flag
                       </Button>
                     </div>
                   </td>

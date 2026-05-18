@@ -8,6 +8,7 @@ import {
   FileText,
   FolderOpen,
   Home,
+  ListChecks,
   Settings,
   ShieldCheck,
   Table2,
@@ -26,6 +27,7 @@ function getProjectNav(projectId: string) {
     { label: "Overview", href: `/projects/${projectId}`, icon: BarChart3 },
     { label: "Documents", href: `/projects/${projectId}/documents`, icon: Upload },
     { label: "Study Type", href: `/projects/${projectId}/study-type`, icon: FileSearch },
+    { label: "Review Queue", href: `/projects/${projectId}/review-queue`, icon: ListChecks },
     { label: "Appraisal", href: `/projects/${projectId}/appraisal`, icon: ShieldCheck },
     { label: "Extraction", href: `/projects/${projectId}/extraction`, icon: Table2 },
     { label: "Export", href: `/projects/${projectId}/export`, icon: FileText }

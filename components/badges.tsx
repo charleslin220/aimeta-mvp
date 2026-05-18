@@ -28,15 +28,21 @@ export function DecisionBadge({ value }: { value: AIDecision }) {
 export function VerificationBadge({ value }: { value: VerificationStatus }) {
   const labels: Record<VerificationStatus, string> = {
     pending: "Pending",
+    needs_verification: "Needs verification",
     accepted: "Accepted",
     edited: "Edited",
-    rejected: "Rejected"
+    rejected: "Rejected",
+    flagged_for_review: "Flagged",
+    requires_attention: "Requires attention"
   };
   const styles: Record<VerificationStatus, string> = {
     pending: "bg-slate-100 text-slate-700 ring-1 ring-slate-200",
+    needs_verification: "bg-amber-50 text-amber-800 ring-1 ring-amber-200",
     accepted: "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200",
     edited: "bg-sky-50 text-sky-700 ring-1 ring-sky-200",
-    rejected: "bg-rose-50 text-rose-700 ring-1 ring-rose-200"
+    rejected: "bg-rose-50 text-rose-700 ring-1 ring-rose-200",
+    flagged_for_review: "bg-violet-50 text-violet-700 ring-1 ring-violet-200",
+    requires_attention: "bg-red-50 text-red-700 ring-1 ring-red-200"
   };
 
   return <Badge className={styles[value]}>{labels[value]}</Badge>;

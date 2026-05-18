@@ -8,7 +8,14 @@ export type AppraisalTool = "JBI" | "CASP" | "CUSTOM";
 
 export type AIDecision = "Yes" | "No" | "Can't tell";
 
-export type VerificationStatus = "pending" | "accepted" | "edited" | "rejected";
+export type VerificationStatus =
+  | "pending"
+  | "needs_verification"
+  | "accepted"
+  | "edited"
+  | "rejected"
+  | "flagged_for_review"
+  | "requires_attention";
 
 export type DocumentStatus = "uploaded" | "parsed" | "failed" | "needs_ocr";
 

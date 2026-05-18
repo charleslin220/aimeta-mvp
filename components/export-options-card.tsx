@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { Download, FileSpreadsheet } from "lucide-react";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -20,6 +21,8 @@ export function ExportOptionsCard({ projectId }: { projectId: string }) {
     Object.fromEntries(options.map((option) => [option, true]))
   );
   const [message, setMessage] = useState("");
+  const [pendingExport, setPendingExport] = useState<"appraisal" | "extraction" | null>(null);
+  const hasUnverifiedOutputs = true;
 
   function showPlaceholder(format: "CSV") {
     setMessage(`Export placeholder: real ${format} export will be connected in a later phase.`);
@@ -49,20 +52,20 @@ export function ExportOptionsCard({ projectId }: { projectId: string }) {
           ))}
         </div>
         <div className="flex flex-wrap gap-3">
-          <a
-            href={`/api/export/appraisal?projectId=${projectId}`}
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+          <Button
+            type="button"
+            onClick={() => setPendingExport(hasUnverifiedOutputs ? "appraisal" : null)}
           >
             <FileSpreadsheet className="h-4 w-4" aria-hidden="true" />
             Export Appraisal XLSX
-          </a>
-          <a
-            href={`/api/export/extraction?projectId=${projectId}`}
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+          </Button>
+          <Button
+            type="button"
+            onClick={() => setPendingExport(hasUnverifiedOutputs ? "extraction" : null)}
           >
             <FileSpreadsheet className="h-4 w-4" aria-hidden="true" />
             Export Extraction XLSX
-          </a>
+          </Button>
           <Button type="button" variant="outline" onClick={() => showPlaceholder("CSV")}>
             <Download className="h-4 w-4" aria-hidden="true" />
             Export CSV
@@ -71,6 +74,28 @@ export function ExportOptionsCard({ projectId }: { projectId: string }) {
         {message ? (
           <div className="rounded-md border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
             {message}
+          </div>
+        ) : null}
+        {pendingExport ? (
+          <div className="rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+            <p className="font-semibold">AI-generated outputs still need human verification.</p>
+            <p className="mt-1">
+              You can export a draft for internal review, or continue verification before final use.
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <a
+                href={`/api/export/${pendingExport}?projectId=${projectId}`}
+                className="inline-flex h-9 items-center justify-center rounded-md bg-primary px-3 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+              >
+                Export Draft
+              </a>
+              <Link
+                href={`/projects/${projectId}/review-queue`}
+                className="inline-flex h-9 items-center justify-center rounded-md border border-border bg-white px-3 text-sm font-medium hover:bg-muted"
+              >
+                Continue Verification
+              </Link>
+            </div>
           </div>
         ) : null}
       </CardContent>
